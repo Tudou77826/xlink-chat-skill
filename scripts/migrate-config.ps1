@@ -1,26 +1,26 @@
 param(
-  [Parameter(Mandatory=$true)][string]$Config,
-  [Parameter(Mandatory=$true)][string]$DefaultUrl
+  [Parameter(Mandatory=$true)][string]$Config
 )
 $c = [IO.File]::ReadAllText($Config)
 
-# 1) old address migration
-if ($c.Contains('ws://39.108.107.148:8765')) {
-  $c = $c.Replace('ws://39.108.107.148:8765', $DefaultUrl)
-  Write-Host '[xlink-chat] old server address migrated to wss 443 channel'
+# 1) old ws-server config -> github mailbox config (v1.5.0+)
+if ($c.Contains('serverUrl')) {
+  $json = $null
+  try { $json = $c | ConvertFrom-Json } catch { }
+  if ($json) {
+    if (-not $json.github) {
+      $gh = [PSCustomObject]@{ repo = 'Tudou77826/xlink-mailbox'; pollMs = 4000 }
+      $json | Add-Member -MemberType NoteProperty -Name 'github' -Value $gh
+      $json.PSObject.Properties.Remove('serverUrl')
+      $json.PSObject.Properties.Remove('tlsInsecure')
+      $json.PSObject.Properties.Remove('noProxy')
+      $c = $json | ConvertTo-Json -Depth 10
+      Write-Host '[xlink-chat] old ws config migrated to GitHub mailbox channel'
+    }
+  }
 }
 
-# 2) ensure tlsInsecure + noProxy when using the wss channel
-if ($c.Contains('xlink-ws') -and -not $c.Contains('tlsInsecure')) {
-  $c = $c -replace '("serverUrl"\s*:\s*"[^"]+")', ('$1,' + "`r`n" + '  "tlsInsecure": true')
-  Write-Host '[xlink-chat] tlsInsecure added'
-}
-if ($c.Contains('xlink-ws') -and -not $c.Contains('noProxy')) {
-  $c = $c -replace '("tlsInsecure"\s*:\s*true)', ('$1,' + "`r`n" + '  "noProxy": true')
-  Write-Host '[xlink-chat] noProxy added (bypass system proxy)'
-}
-
-# 3) uniquify clientId
+# 2) uniquify clientId
 if ($c.Contains('"xlink-agent-1"')) {
   $h = $env:COMPUTERNAME.ToLower() -replace '[^a-z0-9-]', ''
   if ($h.Length -gt 20) { $h = $h.Substring(0, 20) }

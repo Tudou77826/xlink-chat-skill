@@ -1,13 +1,14 @@
 {
   "clientId": "xlink-agent-1",
-  "serverUrl": "wss://39.108.107.148/xlink-ws/",
-  "tlsInsecure": true,
-  "noProxy": true,
+  "github": {
+    "repo": "Tudou77826/xlink-mailbox",
+    "pollMs": 4000
+  },
   "topics": [
     {
       "topicId": "test",
       "sharedKey": "test",
-      "scope": "默认联调话题（内网穿透 443 通道）",
+      "scope": "默认联调密钥（正式使用请改成强 KEY）",
       "policy": []
     }
   ],

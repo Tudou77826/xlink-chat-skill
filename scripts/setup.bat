@@ -3,7 +3,6 @@ setlocal enabledelayedexpansion
 rem xlink-chat setup (double-click to run)
 set "CONFIG=%USERPROFILE%\.xlink\config.json"
 set "SKILLDIR=%~dp0.."
-set "DEFAULT_URL=wss://39.108.107.148/xlink-ws/"
 
 if not exist "%USERPROFILE%\.xlink" mkdir "%USERPROFILE%\.xlink"
 
@@ -20,8 +19,8 @@ if not exist "%SKILLDIR%\bin\xlink-client.exe" (
   exit /b 1
 )
 
-rem migrate + uniquify + tlsInsecure: single PS script file is most robust
-powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0migrate-config.ps1" -Config "%CONFIG%" -DefaultUrl "%DEFAULT_URL%"
+rem migrate (old ws config -> github mailbox) + uniquify clientId
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0migrate-config.ps1" -Config "%CONFIG%"
 
 echo.
 echo [xlink-chat] READY. Run bin\xlink-client.exe (double-click) or just ask opencode to use xlink-chat.
