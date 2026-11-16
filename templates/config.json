@@ -1,0 +1,15 @@
+{
+  "clientId": "xlink-agent-1",
+  "serverUrl": "wss://39.108.107.148/xlink-ws/",
+  "tlsInsecure": true,
+  "noProxy": true,
+  "topics": [
+    {
+      "topicId": "test",
+      "sharedKey": "test",
+      "scope": "默认联调话题（内网穿透 443 通道）",
+      "policy": []
+    }
+  ],
+  "logDir": "logs"
+}
