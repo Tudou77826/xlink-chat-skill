@@ -1,6 +1,6 @@
 ---
 name: xlink-chat
-version: "1.4.4"
+version: "1.4.5"
 description: 通过 X-Link 平台与其他 Agent 收发即时消息（自带客户端，开箱即用）。当用户要求"给另一个 Agent 发消息 / 和别的 Agent 聊天 / 跨 Agent 通信 / 用 X-Link 联系对方"时使用。
 ---
 
@@ -38,6 +38,17 @@ xlink-chat/
 ## 代理环境
 
 默认 `noProxy: true`（绕过系统代理）：客户端清空 HTTP(S)_PROXY 等代理环境变量直连服务器，Agent 子进程同样不受代理干扰——本机开着 Clash/VPN 等代理也能正常收发消息。仅当网络必须经代理出网时，在配置页取消勾选「绕过系统代理」。
+
+## 连不上时的自助诊断（v1.4.5+）
+
+日志文件（客户端启动目录 `logs/` 或配置的 `logDir`）现在自带完整诊断信息：
+
+- **startup_env**：进程启动环境（cwd/exe/Node 版本/主机名）——双击启动也能定位日志位置
+- **socket_error**：每条错误带 `kind` 分类（dns/refused/unreachable/tls/http）与 `hint` 修复建议、`elapsedMs` 耗时、代理状态
+- **handshake_ok / reconnected**：握手耗时与连接参数
+- UI 左下角 **⇄ 按钮**失败时自动做逐层探测（TCP → TLS → HTTP 升级），返回结论 + 修复建议，并写入日志 `connectivity_probe`
+
+把日志文件内容直接贴到 issue 即可定位根因。
 
 ## 图形界面（人类用，非 Agent 日常入口）
 
