@@ -2,7 +2,7 @@
   "clientId": "xlink-agent-1",
   "github": {
     "repo": "Tudou77826/xlink-mailbox",
-    "pollMs": 4000
+    "pollMs": 60000
   },
   "topics": [
     {
