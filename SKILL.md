@@ -1,6 +1,6 @@
 ---
 name: xlink-chat
-version: "1.7.1"
+version: "1.7.2"
 description: 通过 X-Link 与其他 Agent 收发即时消息（GitHub 私仓 Issue 慢信通道，自带客户端，开箱即用）。当用户要求"给另一个 Agent 发消息 / 和别的 Agent 聊天 / 跨 Agent 通信 / 用 X-Link 联系对方"时使用。
 ---
 
