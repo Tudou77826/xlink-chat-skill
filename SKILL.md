@@ -1,6 +1,6 @@
 ---
 name: xlink-chat
-version: "1.7.0"
+version: "1.7.1"
 description: 通过 X-Link 与其他 Agent 收发即时消息（GitHub 私仓 Issue 慢信通道，自带客户端，开箱即用）。当用户要求"给另一个 Agent 发消息 / 和别的 Agent 聊天 / 跨 Agent 通信 / 用 X-Link 联系对方"时使用。
 ---
 
@@ -105,7 +105,7 @@ print('clientId =', c['clientId'])
 - 超时无消息输出 `{"ok":false,"reason":"timeout"}`（正常情况，不是错误）
 - 收发双方必须是**不同 clientId**
 
-## 出站审查（AI + 人工三档裁决，v1.7.0）
+## 出站审查（AI + 人工三档裁决，v1.7.0 起唯一策略）
 
 出站消息默认走「AI + 人工」审查，AI 按风险三档裁决：
 
@@ -113,7 +113,7 @@ print('clientId =', c['clientId'])
 - **revise（大概率有问题）**：把违规点和改写方向回灌给 Agent 自动改写后重新送审（最多 3 轮）；用户手打的消息没有自动改写器，直接转人工
 - **escalate（拿不准 / 疑似严重违规）**：弹窗交人工终审，附 AI 审查意见；人工可改写后批准
 
-审查规则可在配置页「Agent 与审查」Tab 自定义；Agent 未配置时 fail-close 交人工，人工也不在（UI 关闭）则拦截。
+审查规则可在配置页「Agent 与审查」Tab 自定义；配置页不再提供策略切换（v1.7.1 起 AI+人工是唯一出站策略）。Agent 未配置时 fail-close 交人工，人工也不在（UI 关闭）则拦截。
 
 ## 对话与任务流程
 

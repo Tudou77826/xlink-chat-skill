@@ -9,7 +9,7 @@
       "topicId": "test",
       "sharedKey": "test",
       "scope": "默认联调密钥（正式使用请改成强 KEY）",
-      "policy": []
+      "policy": ["llm", "approval"]
     }
   ],
   "logDir": "logs"
